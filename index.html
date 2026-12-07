@@ -265,7 +265,7 @@ dialog label{display:block;font-size:.8rem;margin:16px 0 6px;color:#cbd0e0}dialo
 <div style="display:flex;flex-wrap:wrap;gap:22px"><a href="#fonctions">Fonctionnalités</a><a href="https://miva-fid-app.vercel.app/auth/merchant/step1" target="_blank" rel="noopener">Créer ma carte</a><a href="https://miva-fid-app.vercel.app/auth/merchant/auth" target="_blank" rel="noopener">Connexion</a><a href="#faq">FAQ</a></div>
 <div>Fait avec passion à Lomé, Togo · © 2026 Miva-Fid</div></div></footer>
 
-<a class="btn b1 sb" id="sb" href="https://miva-fid-app.vercel.app/auth/merchant/step1" target="_blank" rel="noopener">Créer ma carte <svg class="ic"><use href="#i-go"/></svg></a>
+<a class="btn b1 sb h" id="sb" href="https://miva-fid-app.vercel.app/auth/merchant/step1" target="_blank" rel="noopener">Créer ma carte <svg class="ic"><use href="#i-go"/></svg></a>
 
 <dialog id="m"><h3>Tester Miva-Fid chez vous</h3><p style="color:#9ca3b8;font-size:.85rem;margin-top:6px">Notre équipe vous répond sur WhatsApp.</p>
 <form id="f"><label>Nom de votre établissement</label><input name="n" required placeholder="Restaurant Le Palmier">
@@ -284,7 +284,9 @@ $('#bg').onclick=()=>tg(1);$$('[data-c]').forEach(e=>e.addEventListener('click',
 /* header, projecteur doré, barre mobile */
 addEventListener('scroll',()=>$('#nav').classList.toggle('sc',scrollY>20),{passive:true});
 const hero=$('.hero');hero.onmousemove=e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',e.clientX-r.left+'px');hero.style.setProperty('--my',e.clientY-r.top+'px')};
-new IntersectionObserver(es=>es.forEach(e=>$('#sb').classList.toggle('h',e.isIntersecting)),{threshold:.2}).observe($('#telecharger'));
+let heroVis=true,dlVis=false;const syncSb=()=>$('#sb').classList.toggle('h',heroVis||dlVis);
+new IntersectionObserver(es=>{heroVis=es[0].isIntersecting;syncSb()},{threshold:0}).observe($('.hero .cta'));
+new IntersectionObserver(es=>{dlVis=es[0].isIntersecting;syncSb()},{threshold:.2}).observe($('#telecharger'));
 /* apparition au scroll + compteurs */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(e=>io.observe(e));
 const cu=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.n,s=performance.now();(function f(n){const p=Math.min((n-s)/1400,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(s);cu.unobserve(el)}),{threshold:.6});$$('[data-n]').forEach(e=>cu.observe(e));
