@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B0C10">
+  <title>Guide du commerçant — Miva-Fid</title>
+  <meta name="description"
+    content="Tout pour démarrer avec Miva-Fid : installer l’app Marchand, configurer votre programme de fidélité et accompagner vos clients.">
+  <link rel="icon" href="assets/images/logo_mivaFid_icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --canvas: #0B0C10;
+      --surface: #13141F;
+      --text: #E5E7EF;
+      --muted: #9ca3b8;
+      --line: rgba(255, 255, 255, .1);
+      --indigo: #818CF8;
+      --violet: #7C3AED;
+      --mono: "DM Mono", monospace;
+      --sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 96px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--text);
+      font: 400 16px/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    svg {
+      display: block;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 100;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff;
+      color: #111;
+      transform: translateY(-150%);
+    }
+
+    .skip-link:focus {
+      transform: none;
+    }
+
+    :focus-visible {
+      outline: 3px solid #A5B4FC;
+      outline-offset: 4px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11, 12, 16, .86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 78px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: start;
+      flex: none;
+      color: #fff;
+      font-size: 1.28rem;
+      font-weight: 800;
+      letter-spacing: -.05em;
+    }
+
+    .brand img {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+    }
+
+    .brand em {
+      color: var(--indigo);
+      font-style: normal;
+    }
+
+    .nav-page-title {
+      margin: 0;
+      justify-self: center;
+      color: #fff;
+      font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .nav-cta {
+      justify-self: end;
+      min-height: 42px;
+      padding: 10px 15px;
+      font-size: .78rem;
+      white-space: nowrap;
+    }
+
+    footer a {
+      transition: color .2s ease;
+    }
+
+    footer a:hover {
+      color: #c4b5fd;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: 700;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button svg,
+    .step-icon svg,
+    .tip svg,
+    summary svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .button-primary {
+      background: linear-gradient(120deg, #4F46E5, var(--violet));
+      color: #fff;
+      box-shadow: 0 12px 32px -14px rgba(99, 102, 241, .8);
+    }
+
+    .button-primary:hover {
+      box-shadow: 0 16px 38px -12px rgba(99, 102, 241, .9);
+    }
+
+    .button-secondary {
+      border-color: rgba(255, 255, 255, .22);
+      color: #fff;
+    }
+
+    .button-secondary:hover {
+      background: rgba(255, 255, 255, .08);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background: radial-gradient(700px circle at 75% 15%, rgba(99, 102, 241, .17), transparent 62%), var(--canvas);
+    }
+
+    .hero::before {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: linear-gradient(#000, transparent 85%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 850px;
+      padding-block: clamp(72px, 10vw, 116px);
+    }
+
+    .eyebrow {
+      margin: 0 0 16px;
+      color: #a5b4fc;
+      font: 500 .72rem var(--mono);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      line-height: 1.12;
+    }
+
+    h1 {
+      max-width: 780px;
+      font-size: clamp(2.7rem, 6vw, 4.8rem);
+    }
+
+    h1 span {
+      color: transparent;
+      background: linear-gradient(100deg, #A5B4FC, #818CF8 55%, #C4B5FD);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+
+    .hero-copy {
+      max-width: 630px;
+      margin: 22px 0 0;
+      color: #b7bdd0;
+      font-size: clamp(1.02rem, 1.6vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .section {
+      padding-block: clamp(64px, 8vw, 96px);
+    }
+
+    .section-soft {
+      border-block: 1px solid var(--line);
+      background: #0F1019;
+    }
+
+    .section-heading {
+      max-width: 710px;
+      margin-bottom: 34px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+    }
+
+    .section-heading>p:last-child {
+      margin: 13px 0 0;
+      color: var(--muted);
+    }
+
+    .steps {
+      display: grid;
+      gap: 14px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 22px;
+      padding: clamp(22px, 4vw, 32px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: rgba(19, 20, 31, .82);
+      transition: border-color .2s ease, transform .2s ease;
+    }
+
+    .step:hover {
+      transform: translateY(-2px);
+      border-color: rgba(129, 140, 248, .4);
+    }
+
+    .step-icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border: 1px solid rgba(129, 140, 248, .25);
+      border-radius: 16px;
+      background: rgba(99, 102, 241, .1);
+      color: #a5b4fc;
+    }
+
+    .step-content {
+      min-width: 0;
+    }
+
+    .step-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 14px;
+    }
+
+    .step-title h3 {
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+    }
+
+    .step-number {
+      color: #a5b4fc;
+      font: 500 .7rem var(--mono);
+      letter-spacing: .1em;
+    }
+
+    .step-content p {
+      margin: 10px 0 0;
+      color: #b7bdd0;
+    }
+
+    .step-content ol,
+    .step-content ul {
+      display: grid;
+      gap: 8px;
+      margin: 14px 0 0;
+      padding-left: 1.35rem;
+      color: #b7bdd0;
+    }
+
+    .step-content li {
+      padding-left: 4px;
+    }
+
+    .step-content li::marker {
+      color: #a5b4fc;
+      font-weight: 700;
+    }
+
+    .step-content strong {
+      color: #fff;
+    }
+
+    .inline-link {
+      color: #c4b5fd;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: rgba(196, 181, 253, .45);
+      text-underline-offset: 3px;
+    }
+
+    .tip {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 18px;
+      padding: 14px 16px;
+      border: 1px solid rgba(129, 140, 248, .2);
+      border-radius: 14px;
+      background: rgba(99, 102, 241, .08);
+      color: #cbd0e0;
+      font-size: .88rem;
+    }
+
+    .tip svg {
+      flex: none;
+      margin-top: 2px;
+      color: #a5b4fc;
+    }
+
+    .faq {
+      display: grid;
+      gap: 10px;
+    }
+
+    details {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(19, 20, 31, .74);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 20px 22px;
+      color: #fff;
+      font-weight: 700;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary svg {
+      flex: none;
+      color: #a5b4fc;
+      transition: transform .2s ease;
+    }
+
+    details[open] summary svg {
+      transform: rotate(180deg);
+    }
+
+    details>p {
+      max-width: 760px;
+      margin: -4px 22px 20px;
+      color: var(--muted);
+    }
+
+    .final-cta {
+      padding-block: 76px;
+      background: linear-gradient(125deg, #3730A3, #5B21B6 58%, #4338CA);
+      text-align: center;
+    }
+
+    .final-cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .final-cta>.wrap>p:not(.eyebrow) {
+      max-width: 620px;
+      margin: 14px auto 0;
+      color: #e0e7ff;
+    }
+
+    .final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .final-cta .button-primary {
+      background: #fff;
+      color: #4338CA;
+      box-shadow: none;
+    }
+
+    .final-cta .button-secondary {
+      border-color: rgba(255, 255, 255, .45);
+    }
+
+    footer {
+      padding-block: 36px;
+      color: #8b90a5;
+      font-size: .8rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-copy {
+      white-space: nowrap;
+    }
+
+    @media (max-width: 680px) {
+      .wrap {
+        width: min(100% - 32px, 540px);
+      }
+
+      .nav {
+        min-height: 70px;
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .brand img {
+        width: 46px;
+        height: 46px;
+      }
+
+      .hero-inner {
+        padding-block: 66px 58px;
+      }
+
+      .step {
+        grid-template-columns: 42px minmax(0, 1fr);
+        gap: 14px;
+        padding: 20px 16px;
+      }
+
+      .step-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 13px;
+      }
+
+      .step-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .hero-actions .button,
+      .final-actions .button {
+        width: 100%;
+      }
+
+      summary {
+        padding: 18px;
+      }
+
+      details>p {
+        margin-right: 18px;
+        margin-left: 18px;
+      }
+
+      .footer-inner {
+        align-items: flex-start;
+      }
+
+      .footer-copy {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Miva-Fid, accueil">
+        <img src="assets/images/logo_mivaFid_splash.png" alt="">
+        <span>Miva<em>Fid</em></span>
+      </a>
+      <span class="nav-page-title">Guide</span>
+      <a class="button button-primary nav-cta" href="downloads/miva-fid-marchand.apk" download>
+        Télécharger l’app
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Le guide du commerçant</p>
+        <h1>Tout pour démarrer avec <span>Miva-Fid</span>.</h1>
+        <p class="hero-copy">Tout pour démarrer avec Miva-Fid en quelques minutes.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="downloads/miva-fid-marchand.apk" download>
+            Télécharger l’app Marchand
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </a>
+          <a class="button button-secondary" href="#etapes">Voir les étapes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="etapes">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Votre démarrage, étape par étape</p>
+          <h2>De l’installation aux premiers clients fidèles.</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3v12M7 10l5 5 5-5" />
+                <path d="M5 17v3h14v-3" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 01</span>
+                <h3>Installer l’app Marchand</h3>
+              </div>
+              <ol>
+                <li>Téléchargez le fichier APK sur votre téléphone Android.</li>
+                <li>Si Android le demande, autorisez l’installation depuis cette source.</li>
+                <li>Ouvrez l’application Miva-Fid Marchand.</li>
+              </ol>
+              <p class="tip"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 16v-4M12 8h.01" />
+                </svg><span>Le fichier APK se trouve ici : <a class="inline-link" href="downloads/miva-fid-marchand.apk"
+                    download>Télécharger l’app Marchand</a>.</span></p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 02</span>
+                <h3>Vous connecter</h3>
+              </div>
+              <p>Utilisez les accès de test fournis par notre équipe. Si vous n’en avez pas encore, <a
+                  class="inline-link"
+                  href="https://wa.me/22872801075?text=Bonjour%20Miva-Fid%2C%20je%20souhaite%20obtenir%20mes%20acc%C3%A8s%20de%20test."
+                  target="_blank" rel="noopener noreferrer">contactez-nous sur WhatsApp</a>.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 03</span>
+                <h3>Configurer votre programme</h3>
+              </div>
+              <p>Notre équipe configure avec vous le nom de votre commerce, vos couleurs, vos récompenses (par exemple «
+                un café offert au 10e tampon ») et votre présentoir QR.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 04</span>
+                <h3>Afficher votre QR code</h3>
+              </div>
+              <p>Posez le présentoir QR sur votre comptoir. Vos clients le scannent avec l’appareil photo de leur
+                téléphone, et leur carte s’ouvre aussitôt, sans rien installer.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 05</span>
+                <h3>Créditer un client en caisse</h3>
+              </div>
+              <ol>
+                <li>Le client ouvre sa carte et présente son QR code.</li>
+                <li>Vous le scannez avec l’app Marchand.</li>
+                <li>Le tampon est crédité immédiatement.</li>
+              </ol>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 1 1 2.5-2.5C10 6 12 7 12 7ZM12 7h4.5a2.5 2.5 0 1 0-2.5-2.5C14 6 12 7 12 7Z" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 06</span>
+                <h3>Offrir une récompense</h3>
+              </div>
+              <p>Quand le client atteint le nombre de tampons prévu, sa carte l’indique. Vous validez la récompense
+                depuis l’app.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M2 8.8a15 15 0 0 1 4-2.5M22 8.8a15 15 0 0 0-9-3.7M5 12.9a10 10 0 0 1 5-2.7M19 12.9a10 10 0 0 0-2.6-1.9M8.5 16.4a5 5 0 0 1 7 0M12 20h.01M2 2l20 20" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 07</span>
+                <h3>Travailler sans internet</h3>
+              </div>
+              <p>Si le réseau coupe, continuez à scanner normalement. Les passages sont gardés sur le téléphone et
+                envoyés dès que la connexion revient.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 08</span>
+                <h3>Ajouter vos employés</h3>
+              </div>
+              <p>Chaque employé a un accès limité à l’encaissement. Il peut scanner et valider, mais ne voit ni vos
+                statistiques ni la configuration de vos récompenses.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <span class="step-icon"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3v18h18" />
+                <path d="m7 15 4-4 3 3 5-6" />
+              </svg></span>
+            <div class="step-content">
+              <div class="step-title"><span class="step-number">ÉTAPE 09</span>
+                <h3>Suivre vos résultats</h3>
+              </div>
+              <p>Le tableau de bord montre les visites, les récompenses et vos clients les plus fidèles.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="faq">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2>Un doute ? On vous guide.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Mes clients doivent-ils installer une appli ?<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg></summary>
+            <p>Non, un scan du QR suffit. La carte s’ouvre sur le téléphone du client, sans application à installer.</p>
+          </details>
+          <details>
+            <summary>Que faire si le scan ne marche pas ?<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg></summary>
+            <p>Vérifiez la luminosité de l’écran du client et la propreté de la caméra, puis réessayez. Sinon, <a
+                class="inline-link"
+                href="https://wa.me/22872801075?text=Bonjour%20Miva-Fid%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20avec%20un%20scan."
+                target="_blank" rel="noopener noreferrer">contactez-nous sur WhatsApp</a>.</p>
+          </details>
+          <details>
+            <summary>Je n’ai pas de réseau, que se passe-t-il ?<svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg></summary>
+            <p>L’app continue de fonctionner et se synchronise plus tard, dès que la connexion revient.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="aide">
+      <div class="wrap">
+        <p class="eyebrow">Nous sommes là pour vous</p>
+        <h2>Besoin d’aide pour démarrer ?</h2>
+        <p>Notre équipe peut vous accompagner pour installer l’app et configurer votre programme de fidélité.</p>
+        <div class="final-actions">
+          <a class="button button-primary" href="downloads/miva-fid-marchand.apk" download>
+            Télécharger l’app Marchand
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+            </svg>
+          </a>
+          <a class="button button-secondary"
+            href="https://wa.me/22872801075?text=Bonjour%20Miva-Fid%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99aide%20pour%20d%C3%A9marrer."
+            target="_blank" rel="noopener noreferrer">
+            Écrire à l’équipe sur WhatsApp
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html" aria-label="Miva-Fid, accueil">
+        <img src="assets/images/logo_mivaFid_splash.png" alt="">
+        <span>Miva<em>Fid</em></span>
+      </a>
+      <nav class="footer-links" aria-label="Liens de pied de page">
+        <a href="index.html">Retour à l’accueil</a>
+        <a href="guide.html" aria-current="page">Guide</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="#faq">Questions fréquentes</a>
+      </nav>
+      <div class="footer-copy">Fait avec passion à Lomé, Togo · © 2026 Miva-Fid</div>
+    </div>
+  </footer>
+</body>
+
+</html>
