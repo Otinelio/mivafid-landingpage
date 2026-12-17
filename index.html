@@ -39,7 +39,7 @@ em{font-style:normal;color:var(--gold)}
 /* nav */
 header{position:sticky;top:0;z-index:50;transition:.3s}header.sc{background:rgba(10,10,10,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nv{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
-.lg{display:flex;align-items:center;gap:10px;font:700 1.35rem 'Plus Jakarta Sans',sans-serif;flex:none}.lg img{width:72px;height:72px;object-fit:contain}
+.lg{display:flex;align-items:center;gap:10px;font:700 1.35rem 'Plus Jakarta Sans',sans-serif;flex:none}.lg img{width:46px;height:46px;object-fit:contain}
 nav{display:flex;gap:22px;font-size:.88rem;font-weight:500;color:#cbd0e0}nav a:hover{color:var(--gold)}
 .nv-actions{display:flex;align-items:center;gap:18px;flex:none}
 .nv-link{font-size:.88rem;font-weight:600;color:#cbd0e0;white-space:nowrap;transition:.2s}.nv-link:hover{color:var(--gold)}
@@ -62,7 +62,7 @@ nav{display:flex;gap:22px;font-size:.88rem;font-weight:500;color:#cbd0e0}nav a:h
 .card{background:linear-gradient(145deg,#6366F1,#4F46E5 55%,#7C3AED);color:#fff;border-radius:22px;padding:18px;position:relative;overflow:hidden}
 .card:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);transform:translateX(-120%);animation:gl 4.5s infinite}
 @keyframes gl{60%,100%{transform:translateX(120%)}}
-.ch{display:flex;align-items:center;gap:10px}.ch img{width:38px;height:38px;border-radius:10px;background:#0B0C10;object-fit:contain;padding:2px}.ch b{display:block;line-height:1.2}.ch small{font-size:.7rem;opacity:.7}
+.ch{display:flex;align-items:center;gap:10px}.ch img{width:38px;height:38px;border-radius:10px;background:#0B0C10;object-fit:contain;padding:5px}.ch b{display:block;line-height:1.2}.ch small{font-size:.7rem;opacity:.7}
 .cn{display:flex;justify-content:space-between;align-items:baseline;margin:18px 0 10px;font-size:.78rem;font-weight:600}.cn b{font:700 1.3rem 'Plus Jakarta Sans',sans-serif}
 .sg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
 .sg i{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);display:grid;place-items:center;font:600 .7rem 'Plus Jakarta Sans';font-style:normal;transition:.3s}
@@ -118,7 +118,7 @@ dialog label{display:block;font-size:.8rem;margin:16px 0 6px;color:#cbd0e0}dialo
 @media(max-width:1040px){nav{gap:16px;font-size:.84rem}.sm{padding:8px 12px;font-size:.8rem}}
 @media(max-width:900px){.hg,.g2,.g3,.g4{grid-template-columns:1fr}.g4{grid-template-columns:1fr 1fr}nav,.nv-actions{display:none}.s{padding:68px 0}.sb{display:flex}footer{padding-bottom:90px}.c1{left:0}}
 @media(max-width:900px){.bg{display:grid}.cg{gap:36px}}
-@media(max-width:520px){.g4{grid-template-columns:1fr}.hg{padding-top:28px}.phone{width:268px}.nv .btn.sm{display:none}.nv{height:72px}.lg img{width:64px;height:64px}.cb{padding:22px 18px;text-align:center}.cb .btn,.cta .btn{width:100%}.dl{border-radius:24px}.ap .btn{width:100%}.chip{font-size:.7rem;padding:8px 10px}.hero .c2{right:0}}
+@media(max-width:520px){.g4{grid-template-columns:1fr}.hg{padding-top:28px}.phone{width:268px}.nv .btn.sm{display:none}.nv{height:72px}.lg img{width:40px;height:40px}.cb{padding:22px 18px;text-align:center}.cb .btn,.cta .btn{width:100%}.dl{border-radius:24px}.ap .btn{width:100%}.chip{font-size:.7rem;padding:8px 10px}.hero .c2{right:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
@@ -146,7 +146,7 @@ dialog label{display:block;font-size:.8rem;margin:16px 0 6px;color:#cbd0e0}dialo
 </defs></svg>
 
 <header id="nav"><div class="w nv">
-<a href="#" class="lg"><img src="assets/images/logo_mivaFid_splash.png" alt="" width="72" height="72">Miva<em>Fid</em></a>
+<a href="#" class="lg"><img src="assets/images/logo_mivaFid_splash.png" alt="" width="46" height="46">Miva<em>Fid</em></a>
 <nav><a href="#calcul">Calculateur</a><a href="#fonctions">Fonctionnalités</a><a href="#etapes">Comment ça marche</a><a href="#faq">FAQ</a></nav>
 <div class="nv-actions">
 <a class="nv-link" href="https://miva-fid-app.vercel.app/auth/merchant/auth" target="_blank" rel="noopener">Connexion</a>
@@ -261,7 +261,7 @@ dialog label{display:block;font-size:.8rem;margin:16px 0 6px;color:#cbd0e0}dialo
 
 <section class="fin"><div class="w rv"><h2>Prêt à faire revenir vos clients ?</h2><p class="lead">Rejoignez le programme pilote Miva-Fid à Lomé.</p><div class="cta"><a class="btn b1" href="https://miva-fid-app.vercel.app/auth/merchant/step1" target="_blank" rel="noopener">Créer ma carte <svg class="ic"><use href="#i-go"/></svg></a><a class="btn b2" href="https://miva-fid-app.vercel.app/auth/merchant/auth" target="_blank" rel="noopener">Connexion</a></div></div></section>
 
-<footer><div class="w"><a href="#" class="lg"><img src="assets/images/logo_mivaFid_splash.png" alt="" width="72" height="72">Miva<em>Fid</em></a>
+<footer><div class="w"><a href="#" class="lg"><img src="assets/images/logo_mivaFid_splash.png" alt="" width="46" height="46">Miva<em>Fid</em></a>
 <div style="display:flex;flex-wrap:wrap;gap:22px"><a href="#fonctions">Fonctionnalités</a><a href="guide.html">Guide</a><a href="a-propos.html">À propos</a><a href="https://miva-fid-app.vercel.app/auth/merchant/step1" target="_blank" rel="noopener">Créer ma carte</a><a href="https://miva-fid-app.vercel.app/auth/merchant/auth" target="_blank" rel="noopener">Connexion</a><a href="#faq">FAQ</a><a href="/confidentialite">Confidentialité</a><a href="/conditions-utilisation">CGU</a></div>
 <div>Fait avec passion à Lomé, Togo · © 2026 Miva-Fid · DigitalVision</div></div></footer>
 
